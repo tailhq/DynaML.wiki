@@ -38,7 +38,8 @@ We start by
 
 ```scala
 	val normalizeData =
-      (trainTest: (Stream[(DenseVector[Double], Double)], Stream[(DenseVector[Double], Double)])) => {
+      (trainTest: (Stream[(DenseVector[Double], Double)],
+	  Stream[(DenseVector[Double], Double)])) => {
 
         val (mean, variance) = utils.getStats(trainTest._1.map(tup =>
           DenseVector(tup._1.toArray ++ Array(tup._2))).toList)
@@ -108,4 +109,55 @@ We start by
       DataPipe(modelTrainTest)
 
     trainTestPipe.run(("data/housing.data", "data/housing.data"))
+```
+
+## Binary Classification: Ripley Data Set
+
+```scala
+	val config = Map("file" -> "data/ripley.csv", "delim" -> ",", "head" -> "false", "task" -> "classification")
+	val model = LSSVMModel(config)
+```
+
+We can now (optionally) add a Kernel on the model to create a kernel based Least Squares Support Vector Machine (LSSVM) model.
+
+```scala
+  val rbf = new RBFKernel(1.025)
+  model.applyKernel(rbf)
+```
+
+```
+15/08/03 19:07:42 INFO GreedyEntropySelector$: Returning final prototype set
+15/08/03 19:07:42 INFO SVMKernel$: Constructing key-value representation of kernel matrix.
+15/08/03 19:07:42 INFO SVMKernel$: Dimension: 13 x 13
+15/08/03 19:07:42 INFO SVMKernelMatrix: Eigenvalue decomposition of the kernel matrix using JBlas.
+15/08/03 19:07:42 INFO SVMKernelMatrix: Eigenvalue stats: 0.09104374173019622 =< lambda =< 3.110068839504519
+15/08/03 19:07:42 INFO LSSVMModel: Applying Feature map to data set
+15/08/03 19:07:42 INFO LSSVMModel: DONE: Applying Feature map to data set
+DynaML>
+```
+
+Now we can solve the optimization problem posed by the LS-SVM in the parameter space. Since the LS-SVM problem is equivalent to ridge regression, we have to specify a regularization constant.
+
+```scala
+  model.setRegParam(1.5).learn
+```
+
+We can now predict the value of the target variable given a new point consisting of a Vector of features using `model.predict()`. Evaluating models is easy in DynaML. You can create an evaluation object as follows. 
+
+```scala
+	val configtest = Map("file" -> "data/ripleytest.csv", "delim" -> ",", "head" -> "false")
+	val met = model.evaluate(configtest)
+	met.print
+```
+The object `met` has a `print()` method which will dump some performance metrics in the shell. But you can also generate plots by using the `generatePlots()` method.
+
+```
+15/08/03 19:08:40 INFO BinaryClassificationMetrics: Classification Model Performance
+15/08/03 19:08:40 INFO BinaryClassificationMetrics: ============================
+15/08/03 19:08:40 INFO BinaryClassificationMetrics: Accuracy: 0.6172839506172839
+15/08/03 19:08:40 INFO BinaryClassificationMetrics: Area under ROC: 0.2019607843137254
+```
+
+```scala
+met.generatePlots
 ```
