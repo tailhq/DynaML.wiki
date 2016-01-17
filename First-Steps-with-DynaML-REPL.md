@@ -68,14 +68,19 @@ We start by
       (trainTest: ((Stream[(DenseVector[Double], Double)],
         Stream[(DenseVector[Double], Double)]),
         (DenseVector[Double], DenseVector[Double]))) => {
-        val model = new GPRegression(kernel, trainTest._1._1.toSeq).setNoiseLevel(noise)
-        val res = model.test(trainTest._1._2.toSeq)
+
+	    val model =
+		new GPRegression(kernel, trainTest._1._1.toSeq).setNoiseLevel(noise)
+
+	    val res = model.test(trainTest._1._2.toSeq)
 
 
 	    val scoresAndLabelsPipe =
           DataPipe(
-            (res: Seq[(DenseVector[Double], Double, Double, Double, Double)]) =>
-              res.map(i => (i._3, i._2)).toList) > DataPipe((list: List[(Double, Double)]) =>
+            (res: Seq[(DenseVector[Double], Double,
+			Double, Double, Double)]) =>
+              res.map(i => (i._3, i._2)).toList) >
+			  DataPipe((list: List[(Double, Double)]) =>
             list.map{l => (l._1*trainTest._2._2(-1) + trainTest._2._1(-1),
               l._2*trainTest._2._2(-1) + trainTest._2._1(-1))})
 
