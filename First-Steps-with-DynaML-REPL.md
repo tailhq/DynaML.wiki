@@ -119,7 +119,9 @@ We start by
 
 ## Binary Classification: Ripley Data Set
 
-Now we train a [Least Squares Support Vector Machine](https://books.google.nl/books?id=g8wEimyEmrUC&printsec=frontcover&dq=least+squares+support+vector&hl=en&sa=X&ved=0ahUKEwipouOk67HKAhVBIg8KHf2JB2YQ6AEIIDAA) (LSSVM) model for binary classification on the ripley data set.
+Now we train a *Least Squares Support Vector Machine* (LSSVM) model for binary classification on the ripley data set. The LSSVM is a least squares formulation of the classical SVM algorithm. For a detailed treatment on LSSVMs, you may refer to the seminal work on the subject by [Suykens and De Moor](https://books.google.nl/books?id=g8wEimyEmrUC&printsec=frontcover&dq=least+squares+support+vector&hl=en&sa=X&ved=0ahUKEwipouOk67HKAhVBIg8KHf2JB2YQ6AEIIDAA).
+
+We start by specifying some configuration variables required for the creation of the LSSVM model.
 
 ```scala
 	val config = Map("file" -> "data/ripley.csv",
@@ -128,7 +130,7 @@ Now we train a [Least Squares Support Vector Machine](https://books.google.nl/bo
 	val model = LSSVMModel(config)
 ```
 
-We can now (optionally) add a Kernel on the model to create a kernel based Least Squares Support Vector Machine (LSSVM) model.
+We can now (optionally) add a kernel on the model to create a kernel based Least Squares Support Vector Machine (LSSVM) model.
 
 ```scala
   val rbf = new RBFKernel(1.025)
