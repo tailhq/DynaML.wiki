@@ -16,7 +16,10 @@ In this example we make use of the *pipes* module of DynaML which enables us to 
 We start by
 ```scala
 
+	import io.github.mandar2812.dynaml.models.gp.GPRegression
+	import io.github.mandar2812.dynaml.evaluation.RegressionMetrics
 	val trainFraction = 0.5
+	val noise = 1.0
 
 	/*
 		Create a list of column numbers to extract from the data file
