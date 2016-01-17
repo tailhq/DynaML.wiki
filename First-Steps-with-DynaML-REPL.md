@@ -111,10 +111,15 @@ We start by
     trainTestPipe.run(("data/housing.data", "data/housing.data"))
 ```
 
+
 ## Binary Classification: Ripley Data Set
 
+Now we train a [Least Squares Support Vector Machine](https://books.google.nl/books?id=g8wEimyEmrUC&printsec=frontcover&dq=least+squares+support+vector&hl=en&sa=X&ved=0ahUKEwipouOk67HKAhVBIg8KHf2JB2YQ6AEIIDAA) (LSSVM) model for binary classification on the ripley data set.
+
 ```scala
-	val config = Map("file" -> "data/ripley.csv", "delim" -> ",", "head" -> "false", "task" -> "classification")
+	val config = Map("file" -> "data/ripley.csv",
+	"delim" -> ",", "head" -> "false",
+	"task" -> "classification")
 	val model = LSSVMModel(config)
 ```
 
@@ -145,7 +150,8 @@ Now we can solve the optimization problem posed by the LS-SVM in the parameter s
 We can now predict the value of the target variable given a new point consisting of a Vector of features using `model.predict()`. Evaluating models is easy in DynaML. You can create an evaluation object as follows. 
 
 ```scala
-	val configtest = Map("file" -> "data/ripleytest.csv", "delim" -> ",", "head" -> "false")
+	val configtest = Map("file" -> "data/ripleytest.csv",
+	"delim" -> ",", "head" -> "false")
 	val met = model.evaluate(configtest)
 	met.print
 ```
