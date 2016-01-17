@@ -1,6 +1,6 @@
 # Platform Compatibility
 
-Currently DynaML installs and runs on *nix platforms, though it is possible to build the project on windows, running the generated .bat file might not work and one would need to resort to using the java -jar command.
+Currently DynaML installs and runs on *nix platforms, though it is possible to build the project on windows, running the generated .bat file might not work and one would need to resort to using the `java -jar` command.
 
 # Pre-requisites
 
