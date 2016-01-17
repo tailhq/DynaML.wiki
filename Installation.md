@@ -29,7 +29,8 @@ git clone https://github.com/[your user name here]/DynaML.git
   chmod +x target/bin/DynaML
   target/bin/DynaML
 ```
-  You should get the following prompt.
+  
+* If all goes well, you should get the following prompt.
   
 ```
     ___       ___       ___       ___       ___       ___   
