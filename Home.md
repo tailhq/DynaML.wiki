@@ -18,9 +18,9 @@ DynaML is a fledgling open source project that is in a phase of rapid expansion.
 * Binary Classification/Regression with LS-SVM
 * Regression with Gaussian Processes
 * Model tuning
-  ..* Grid Search
-  ..* Maximum Likelihood (ML-II)
-  ..* Coupled Simulated Annealing
+  * Grid Search
+  * Maximum Likelihood (ML-II)
+  * Coupled Simulated Annealing
 * Model validation metrics (RMSE, Area under ROC)
 * Entropy based data subset selection
 * Data Pipes for configurable workflows
