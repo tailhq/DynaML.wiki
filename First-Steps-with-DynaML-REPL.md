@@ -1,5 +1,6 @@
 # DynaML REPL
 
+
 The DynaML scala shell is the first point of contact when experimenting with data analysis workflows and modeling algorithms. In this section we consider two representative examples of binary classification and regression.
 
 # Model Building
@@ -118,6 +119,8 @@ We start by
 
     trainTestPipe.run(("data/housing.data", "data/housing.data"))
 ```
+
+***
 
 
 ## Binary Classification: Ripley Data Set
