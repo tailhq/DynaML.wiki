@@ -5,6 +5,19 @@ Data _munging_ or pre-processing is one of the most time consuming activities in
 
 At their heart data pipes in DynaML are (thinly wrapped) Scala functions. Every pre-processing workflow can be visualized as a chain of functional transformations on the data. These functional transformations are applied one after another (in fancy language _composed_) to yield a result which is then suitable for modeling/training.
 
+
+### Creating an arbitrary pipe
+
+As we mentioned earlier a DynaML pipe is nothing but a thin wrapper around a scala function.
+Creating a new data pipe is very easy, you just create a scala function and give it to the ```DataPipe()``` object.
+
+### Joining Data Pipes
+
+You can compose or join any number of pipes using the ```>``` character to create a composite data workflow. There is only one
+constraint when joining two pipes, that the destination type of the first pipe must be the same as the source type of the second pipe,
+in other words "dont put square pegs into round holes".
+
+## Example
 As a simple motivating example consider the following hypothetical csv data file called ```sample.csv```.
 
 ```
@@ -36,4 +49,15 @@ We can do this by 'composing' data flow pipes which achieve each of the sub task
 
 	dataPipe.run("sample.csv")
 ```
+
+Lets go over the code snippet piece by piece.
+
+* First convert the text file to a Stream using ```DynaMLPipe.fileToStream```
+* Replace white spaces in each line by using ```DynaMLPipe.replaceWhiteSpaces```
+* Extract the required columns by ```DynaMLPipe.extractTrainingFeatures```, be sure to supply it the column numbers (indexed from 0) and the missing value strings for each column to be extracted.
+* Remove missing records ```DynaMLPipe.removeMissingLines```
+* Write the resulting data stream to a file ```DataPipe(utils.writeToFile("processedsample.csv") _)```
+
+
+
 
