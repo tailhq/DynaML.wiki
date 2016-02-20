@@ -1,5 +1,5 @@
 [[Home]]   
 [[Installation]]   
 [[First Steps with DynaML REPL]]   
-[[Model Evaluation]]
-[[Data Pipes]]
+[[Model Evaluation]]   
+[[Data Pipes]]    
