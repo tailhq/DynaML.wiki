@@ -32,5 +32,8 @@ We can do this by 'composing' data flow pipes which achieve each of the sub task
 			Map(0 -> "NA", 3 -> "NA", 5 -> "NA")
 		) >
 		DynaMLPipe.removeMissingLines >
+		DataPipe(utils.writeToFile("processedsample.csv") _)
+
+	dataPipe.run("sample.csv")
 ```
 
