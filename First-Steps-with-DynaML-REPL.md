@@ -1,14 +1,14 @@
-# DynaML REPL
+## DynaML REPL
 
 
 The DynaML scala shell is the first point of contact when experimenting with data analysis workflows and modeling algorithms. In this section we consider two representative examples of binary classification and regression.
 
-# Model Building
+## Model Building
 
 After starting the DynaML REPL one can start experimenting with building models for data sets. In the `data/` directory you can find a set of packaged data sets. We will work with the files `ripley.csv` and `housing.csv` for now.
 
 
-## Regression: Boston Housing Data Set
+### Regression: Boston Housing Data Set
 
 The [boston housing](https://archive.ics.uci.edu/ml/datasets/Housing) data set is a popular multivariate regression set encountered in machine learning research. In this section we train demonstrate how to train a *Gaussian Process* regression model on this data. For a detailed introduction on *Gaussian Processes* you can refer to the book written by [Ramussen and Williams](https://books.google.nl/books/about/Gaussian_Processes_for_Machine_Learning.html?id=vWtwQgAACAAJ&hl=en).
 
@@ -123,7 +123,7 @@ We start by
 ***
 
 
-## Binary Classification: Ripley Data Set
+### Binary Classification: Ripley Data Set
 
 Now we train a *Least Squares Support Vector Machine* (LSSVM) model for binary classification on the ripley data set. The LSSVM is a least squares formulation of the classical SVM algorithm. For a detailed treatment on LSSVMs, you may refer to the seminal work on the subject by [Suykens and De Moor](https://books.google.nl/books?id=g8wEimyEmrUC&printsec=frontcover&dq=least+squares+support+vector&hl=en&sa=X&ved=0ahUKEwipouOk67HKAhVBIg8KHf2JB2YQ6AEIIDAA).
 

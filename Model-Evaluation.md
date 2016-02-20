@@ -1,4 +1,4 @@
-#Evaluating Model Performance
+## Evaluating Model Performance
 
 Quantifying the predictive performance of machine learning models is an important part of the model building cycle. Its implementation in the DynaML framework is utilized in two key contexts.
 
