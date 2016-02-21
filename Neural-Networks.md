@@ -15,3 +15,31 @@ hidden_layers = 1, List("logsig", "linear"), List(5))
 
 This creates a neural network graph with one hidden layer, 3 input nodes, 1 output node and assigns sigmoid activation in the hidden layer. It also creates 5 neurons in the hidden layer.
 
+Next we create a data transform pipe which converts instances of the data input-output patterns to `(DenseVector[Double], DenseVector[Double])`, this is required in many data processing applications where the data structure storing the training data is not a [breeze](https://github.com/scalanlp/breeze) vector.
+
+Lets say we have data in the form `trainingdata: Stream[(DenseVector[Double], Double)]`, i.e. we have input features as breeze vectors and scalar output values which help the network learn an unknown function. We can write the transform as.
+
+```scala
+val transform = DataPipe((d: Stream[(DenseVector[Double], Double)]) =>
+d.map(el => (el._1, DenseVector(el._2))))
+```
+
+We are now in a position to initialize a feed forward neural network model.
+
+```scala
+val model = new FeedForwardNetwork[Stream[(DenseVector[Double], Double)]](trainingdata, gr, transform)
+```
+
+Here the variable `trainingdata` represents the training input output pairs, which must conform to the type argument given in square brackets (i.e. `Stream[(DenseVector[Double], Double)]`).
+
+Training the model using back propagation can be done as follows, you can set custom values for the backpropagation parameters like the learning rate, momentum factor, mini batch fraction, regularization and number of learning iterations.
+
+```scala
+model.setLearningRate(0.09)
+   .setMaxIterations(100)
+   .setBatchFraction(0.85)
+   .setMomentum(0.45)
+   .setRegParam(0.0001)
+   .learn()
+```
+
