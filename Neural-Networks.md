@@ -5,8 +5,16 @@
 ## Feed forward neural nets
 Neural networks are powerful function approximation algorithms. For a detailed introduction on Neural Networks and their many intricacies consider refering to Simon Haykin's [book](http://www.amazon.com/Neural-Networks-A-Comprehensive-Foundation/dp/B000O8QMAU). DynaML currently supports feed forward neural nets and neural committee models.
 
-## Constructing a Neural Net
-A standard feed-forward network can be created by first initializing the network architecture/graph.
+## Constructing a Feed Forward Neural Net
+
+To create a feedforward network we need three entities.
+
+* The training data (type parameter `D`)
+* A data pipe which transforms the original data into a data structure that understood by the `FeedForwardNetwork`
+* The network architecture (i.e. the network as a graph object)
+
+
+A standard feedforward network can be created by first initializing the network architecture/graph.
 
 ```scala
 val gr = FFNeuralGraph(num_inputs = 3, num_outputs = 1, 
@@ -42,4 +50,12 @@ model.setLearningRate(0.09)
    .setRegParam(0.0001)
    .learn()
 ```
+
+The trained model can now be used for prediction, by using either the `predict()` method or the `feedForward()` value member both of which are members of `FeedForwardNetwork` (refer to the [api](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.FeedForwardNetwork) docs for more details).
+
+```scala
+val pattern = DenseVector(2.0, 3.5, 2.5)
+val prediction = model.predict(pattern)
+```
+
 
