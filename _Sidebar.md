@@ -4,4 +4,7 @@
 [[Model Evaluation]]   
 [[Data Pipes]]    
 [[Neural Networks]]    
-[[Gaussian Processes]]   
+[[Gaussian Processes]]
+[[Dual LSSVM]]
+[[Kernels]]
+
