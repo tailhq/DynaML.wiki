@@ -58,6 +58,11 @@ Lets go over the code snippet piece by piece.
 * Remove missing records ```DynaMLPipe.removeMissingLines```
 * Write the resulting data stream to a file ```DataPipe(utils.writeToFile("processedsample.csv") _)```
 
+## Useful Links
 
+### DynaML API
 
+* [DynaML library pipes](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.pipes.DynaMLPipe$)
+
+* [Pipes package](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.pipes.package)
 
