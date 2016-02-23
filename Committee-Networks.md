@@ -20,7 +20,9 @@ val transform = DataPipe((d: Stream[(DenseVector[Double], Double)]) =>
   d.map(el => (el._1, DenseVector(el._2))))
 
 val model =
-  new CommitteeNetwork[Stream[(DenseVector[Double], Double)]](trainTestData, transform, networks:_*)
+  new CommitteeNetwork[Stream[(DenseVector[Double], Double)]](
+    trainTestData, transform, networks:_*
+  )
 
 model.setLearningRate(opt("step").toDouble)
   .setMaxIterations(opt("maxIterations").toInt)
