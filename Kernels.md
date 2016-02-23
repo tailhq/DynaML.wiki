@@ -3,31 +3,31 @@
 
 ## Kernels available in DynaML
 
-* Radial Basis Function Kernel
+### Radial Basis Function Kernel
 
 [[http://mathurl.com/hdkqhwo.png]]
 
 The RBF kernel is the most popular kernel function applied in machine learning, it represents an inner product space which is spanned by the _Hermite_ polynomials and as such is suitable to model smooth functions. The RBF kernel is also called a _universal_ kernel for the reason that any smooth function can be represented with a high degree of accuracy assuming we can find a suitable value of the bandwidth.
 
-* Laplacian Kernel
+### Laplacian Kernel
 
 [[http://mathurl.com/hujyodd.png]]
 
 The Laplacian kernel is the covariance function of the well known [Ornstein Ulhenbeck process](https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process), samples drawn from this process are continuous and only once differentiable.
 
-* T-Student Kernel
+### T-Student Kernel
 
 [[http://mathurl.com/hkwlfyb.png]]
 
-* Rational Quadratic Kernel
+### Rational Quadratic Kernel
 
 [[http://mathurl.com/jlf6s7l.png]]
 
-* Cauchy Kernel
+### Cauchy Kernel
 
 [[http://mathurl.com/zc3a5do.png]]
 
-* Wavelet Kernel
+### Wavelet Kernel
 
 The Wavelet kernel ([Zhang et al, 2004](http://dx.doi.org/10.1109/TSMCB.2003.811113)) comes from Wavelet theory and is given as
 
@@ -37,7 +37,7 @@ Where the function `h` is known as the mother wavelet function, Zhang et. al sug
 
 [[http://mathurl.com/zwxy8ag.png]]
 
-* Fractional Brownian Field (FBM) Kernel
+### Fractional Brownian Field (FBM) Kernel
 
 [[http://mathurl.com/hjoqqy4]]
 
