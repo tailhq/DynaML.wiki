@@ -11,6 +11,8 @@ Gaussian Process assume that the target data are noisy observations of an unknow
 
 The existence of such a _stochastic process_ is established in the [Kolmogorov Extension Theorem](https://en.wikipedia.org/wiki/Kolmogorov_extension_theorem) with the assumption of existence of a positive semi-definite, symmetric covariance function ![](http://mathurl.com/hoygp4u.png).
 
+This covariance function uniquely determines the behavior of the stochastic process, since due to the Gaussian assumption the second order statistic is sufficient to determine all the moments of its finite dimensional distribution.
+
 We further assume that the finite dimensional distributions are multivariate gaussian, leading to the following set of equations for the finite dimensional distributions of the unknown function ![](http://mathurl.com/jncjoaa.png).
 
 ###Formulation
@@ -19,7 +21,7 @@ We further assume that the finite dimensional distributions are multivariate gau
 
 [[http://mathurl.com/jahbmjj.png]]
 
-[[http://mathurl.com/z8lvcbg.png]] 
+[[http://mathurl.com/z3s4xze.png]] 
   
 ###Posterior Predictive Distribution
 In the presence of training data ![alt text](http://mathurl.com/jg4n58a.png), one may calculate using _Bayes Theorem_ the posterior predictive distribution ![](http://mathurl.com/zf9w46y.png) assuming ![](http://mathurl.com/zsx2j5d.png), the test inputs are known.
@@ -32,8 +34,19 @@ In the presence of training data ![alt text](http://mathurl.com/jg4n58a.png), on
 
 ## Gaussian Process Regression in DynaML
 
+Creating a Gaussian Process model can be done in the following manner, assuming that `trainingData: Seq[(DenseVector[Double], Double)]` (input-output patterns) are provided by the user.
+
 ```scala
 val kernel = new RBFKernel(2.5)
 val noiseKernel = new DiracKernel(1.5)
 val model = new GPRegression(kernel, noiseKernel, trainingData)
 ```
+
+### Covariance/Kernel Functions
+
+[[images/gaussiankernel.jpg]]
+
+
+The choice of covariance function (![](http://mathurl.com/hoygp4u.png)) is the most important design decision taken by the modeller. This is because each kernel function generates a Hilbert space of functions which it uses to represent the unknown function. It is thus advisable for the analyst to experiment with various kernel functions before settling on a suitable category.
+
+For more information on the different kernels available in DynaML refer to the wiki entry on the same [here](Kernels).
