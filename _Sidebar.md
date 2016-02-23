@@ -4,7 +4,7 @@
 [[Model Evaluation]]   
 [[Data Pipes]]    
 [[Neural Networks]]    
+[[Committee Networks]]    
 [[Gaussian Processes]]    
-[[Dual LSSVM]]    
 [[Kernels]]    
 
