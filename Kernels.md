@@ -39,7 +39,7 @@ Where the function `h` is known as the mother wavelet function, Zhang et. al sug
 
 ### Fractional Brownian Field (FBM) Kernel
 
-[[http://mathurl.com/hjoqqy4]]
+[[http://mathurl.com/hjoqqy4.png]]
 
 The FBM kernel is the generalization of fractional Brownian motion to multi-variate index sets. Fractional Brownian motion is a stochastic process which is the generalization of Brownian motion, it was first studied by [Mandelbrot and Von Ness](https://www.jstor.org/stable/2027184). It is a _self similar_ stochastic process, with stationary increments. However the process itself is non-stationary (as can be seen from the expression for the kernel) and has long range non vanishing covariance.
 
