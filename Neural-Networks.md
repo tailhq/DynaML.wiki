@@ -59,3 +59,12 @@ val prediction = model.predict(pattern)
 ```
 
 
+
+## Useful Links
+
+### DynaML API docs
+* [Feedforward Networks](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.FeedForwardNetwork)
+* [Neural Networks base class](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.FeedForwardNetwork)
+
+### Neural Networks References.
+* [api](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.FeedForwardNetwork)
