@@ -9,7 +9,9 @@ Quite often it is observed that one cannot represent an unknown function accurat
 ```scala
 val trainTestData: Stream[(DenseVector[Double], Double)] = .... 
 
-val configs = for (c <- List(3, 5, 7, 9); a <- List("tansig", "logsig")) yield(c,a)
+val configs =
+  for (c <- List(3, 5, 7, 9); a <- List("tansig", "logsig"))
+  yield(c,a)
 
 val networks = configs.map(couple => {
   FFNeuralGraph(trainTest._1._1.head._1.length, 1, 1,
