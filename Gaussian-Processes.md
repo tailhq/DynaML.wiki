@@ -54,4 +54,10 @@ For more information on the different kernels available in DynaML refer to the w
 ## Useful Links
 
 ### DynaML API Links
-* [GP Regression]()
+* [GP Regression](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.gp.GPRegression)
+* [GP Non Linear Autoregressive (GP-NAR)](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.gp.GPNarModel)
+* [GP Non Linear Autoregressive with eXogenous inputs (GP-NARX)](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.gp.GPNarXModel)
+
+### DynaML examples
+* [GP Delve](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestGPDelve$)
+* [GP Boston Housing](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestGPHousing$)
