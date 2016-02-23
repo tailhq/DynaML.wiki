@@ -6,6 +6,7 @@
 [Ramussen and Williams](https://books.google.nl/books/about/Gaussian_Processes_for_Machine_Learning.html?id=vWtwQgAACAAJ&hl=en)
 
 ####Formulation
+[[http://mathurl.com/z8lvcbg.png]]
 
 $$
 	\begin{align}
