@@ -5,6 +5,6 @@
 [[Data Pipes]]    
 [[Neural Networks]]    
 [[Gaussian Processes]]
-[[Dual LSSVM]]
-[[Kernels]]
+[[Dual LSSVM]]    
+[[Kernels]]    
 
