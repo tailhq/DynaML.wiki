@@ -47,6 +47,6 @@ val model = new GPRegression(kernel, noiseKernel, trainingData)
 [[images/gaussiankernel.jpg]]
 
 
-The choice of covariance function (![](http://mathurl.com/hoygp4u.png)) is the most important design decision taken by the modeller. This is because each kernel function generates a Hilbert space of functions which it uses to represent the unknown function. It is thus advisable for the analyst to experiment with various kernel functions before settling on a suitable category.
+The choice of covariance function ![](http://mathurl.com/hoygp4u.png) is the most important design decision taken by the modeller. This is because each kernel function generates a Hilbert space of functions which it uses to represent the unknown function. It is thus advisable for the analyst to experiment with various kernel functions before settling on a suitable category.
 
 For more information on the different kernels available in DynaML refer to the wiki entry on the same [here](Kernels).
