@@ -5,6 +5,7 @@
 * [[Model Evaluation]]   
 * [[Data Pipes]]   
 * Models   
+  * [[Dual LSSVM]]
   * [[Neural Networks]]    
   * [[Committee Networks]]    
   * [[Gaussian Processes]]    
