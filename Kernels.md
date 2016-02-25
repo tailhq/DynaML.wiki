@@ -35,11 +35,16 @@ val lap = new LaplacianKernel(4.0)
 
 [[http://mathurl.com/hkwlfyb.png]]
 
+```scala
+val tstud = new TStudentKernel(2.0)
+```
+
+
 ### Rational Quadratic Kernel
 
 [[http://mathurl.com/jlf6s7l.png]]
 
-```
+```scala
 val rat = new RationalQuadraticKernel(3.5)
 ```
 
@@ -61,9 +66,18 @@ Where the function `h` is known as the mother wavelet function, Zhang et. al sug
 
 [[http://mathurl.com/zwxy8ag.png]]
 
+```scala
+val wv = new WaveletKernel(x => math.cos(1.75*x)*math.exp(-1.0*x*x/2.0))(1.5)
+```
+
+
 ### Fractional Brownian Field (FBM) Kernel
 
 [[http://mathurl.com/hjoqqy4.png]]
+
+```scala
+val fbm = new FBMKernel(0.99)
+```
 
 The FBM kernel is the generalization of fractional Brownian motion to multi-variate index sets. Fractional Brownian motion is a stochastic process which is the generalization of Brownian motion, it was first studied by [Mandelbrot and Von Ness](https://www.jstor.org/stable/2027184). It is a _self similar_ stochastic process, with stationary increments. However the process itself is non-stationary (as can be seen from the expression for the kernel) and has long range non vanishing covariance.
 
