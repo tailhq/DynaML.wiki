@@ -33,6 +33,13 @@ Solving this linear system yields the following predictor.
 
 ## LSSVM in DynaML
 
+```scala
+val kernel = new ...
+val data: Stream[(DenseVector[Double], Double)] = ... 
+val model = new DLSSVM(data, data.length, kernel)
+model.setRegParam(1.5).learn()
+```
+
 ### Choice of Kernel
 
 ## Useful Links
