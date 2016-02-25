@@ -59,5 +59,17 @@ For more information on the different kernels available in DynaML refer to the w
 * [GP Non Linear Autoregressive with eXogenous inputs (GP-NARX)](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.gp.GPNarXModel)
 
 ### DynaML Examples
-* [GP Delve](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestGPDelve$)
-* [GP Boston Housing](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestGPHousing$)
+#### GP Delve ([api docs](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestGPDelve$))
+
+```scala
+TestGPDelve("RBF", 2.0, 1.0, 500, 1000)
+```
+
+#### GP Boston Housing ([api docs](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestGPHousing$))
+
+```scala
+TestGPHousing(kernel = new SEKernel(2.99, 3.0), 
+noise = new DiracKernel(2.0), maxIt = 20, 
+grid = 10, stepSize = 0.1, step = 0.03, 
+globalOpt = "ML", trainFraction = 0.45)
+```

@@ -64,8 +64,21 @@ val prediction = model.predict(pattern)
 
 ### DynaML API docs
 * [Feedforward Networks](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.FeedForwardNetwork)
-* [Neural Networks base class](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.FeedForwardNetwork)
+* [Neural Networks base class](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.NeuralNetwork)
 
 ### DynaML Examples
-* [Neural Networks Delve](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestNNDelve$)
-* [Neural Networks Boston Housing](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestNNHousing$)
+#### Neural Networks Delve ([api doc](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestNNDelve$))
+
+```scala
+TestNNDelve(1, List(5), List("logsig", "linear"),
+ stepSize = 0.01, maxIt = 200, mini = 1.0,
+ alpha = 0.35, training = 150,
+ regularization = 0.0001)
+```
+#### Neural Networks Boston Housing ([api doc](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestNNHousing$))
+
+```scala
+TestNNHousing(1, List(25), List("logsig", "linear"),
+ trainFraction = 0.85, stepSize = 0.001, maxIt = 20,
+ mini = 1.0, alpha = 0.5, regularization = 2.0)
+```
