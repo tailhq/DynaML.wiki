@@ -1,5 +1,6 @@
 [[Home]]   
 [[Installation]]   
+[[REPL Examples]]    
 [[Model Evaluation]]   
 [[Data Pipes]]    
 [[Neural Networks]]    
