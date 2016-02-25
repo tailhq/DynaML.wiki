@@ -26,11 +26,11 @@ val model =
     trainTestData, transform, networks:_*
   )
 
-model.setLearningRate(opt("step").toDouble)
-  .setMaxIterations(opt("maxIterations").toInt)
-  .setBatchFraction(opt("miniBatchFraction").toDouble)
-  .setMomentum(opt("momentum").toDouble)
-  .setRegParam(opt("regularization").toDouble)
+model.setLearningRate(0.05)
+  .setMaxIterations(100)
+  .setBatchFraction(0.8)
+  .setMomentum(0.35)
+  .setRegParam(0.0005)
   .learn()
 		  
 ```
