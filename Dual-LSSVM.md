@@ -21,8 +21,15 @@ To apply the [Karush Kuhn Tucker Conditions](https://en.wikipedia.org/wiki/Karus
 
 The application of the KKT conditions gives us the following result.
 
+[[http://mathurl.com/z7crsg9.png]]
 
+where 
 
+[[http://mathurl.com/hrvxvgr.png]]
+
+Solving this linear system yields the following predictor.
+
+[[http://mathurl.com/jcxblvn.png]]
 
 ## LSSVM in DynaML
 
