@@ -1,10 +1,12 @@
 * [[Home]]   
-* [[Installation]]   
-* [[REPL Examples]]    
+* Getting Started    
+  * [[Installation]]   
+  * [[REPL Examples]]    
 * [[Model Evaluation]]   
-* [[Data Pipes]]    
-* [[Neural Networks]]    
-* [[Committee Networks]]    
-* [[Gaussian Processes]]    
+* [[Data Pipes]]   
+* Models   
+  * [[Neural Networks]]    
+  * [[Committee Networks]]    
+  * [[Gaussian Processes]]    
 * [[Kernels]]    
 
