@@ -67,7 +67,7 @@ val prediction = model.predict(pattern)
 * [Neural Networks base class](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.NeuralNetwork)
 
 ### DynaML Examples
-* [Neural Networks Delve](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestNNDelve$)
+#### Neural Networks Delve ([api doc](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestNNDelve$))
 
 ```scala
 TestNNDelve(1, List(5), List("logsig", "linear"),
@@ -75,7 +75,7 @@ TestNNDelve(1, List(5), List("logsig", "linear"),
  alpha = 0.35, training = 150,
  regularization = 0.0001)
 ```
-* [Neural Networks Boston Housing](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestNNHousing$)
+#### Neural Networks Boston Housing ([api doc](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestNNHousing$))
 
 ```scala
 TestNNHousing(1, List(25), List("logsig", "linear"),
