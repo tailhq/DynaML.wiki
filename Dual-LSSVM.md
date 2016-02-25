@@ -23,7 +23,7 @@ The application of the KKT conditions gives us the following result.
 
 [[http://mathurl.com/z7crsg9.png]]
 
-where 
+The matrix _K_ is known as the _kernel matrix_ which is a symmetric positive definite matrix constructed from the _kernel function_ which can be expressed as a dot product of the feature maps ![](http://mathurl.com/zw2znvp.png). 
 
 [[http://mathurl.com/hrvxvgr.png]]
 
@@ -42,9 +42,9 @@ model.setRegParam(1.5).learn()
 
 ### Choice of Kernel
 
+The kernel function plays a big role in the suitability of this model to a particular data analysis problem, for more information on various kernel functions see [[Kernels]].
+
 ## Useful Links
 
 ### DynaML API
-* [Dual LSSVM]()
-
-### DynaML Examples
+* [Dual LSSVM](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.svm.DLSSVM)
