@@ -73,3 +73,9 @@ noise = new DiracKernel(2.0), maxIt = 20,
 grid = 10, stepSize = 0.1, step = 0.03, 
 globalOpt = "ML", trainFraction = 0.45)
 ```
+
+### See Also
+
+* [[Gaussian Processes]]
+
+* [[Dual LSSVM]]
