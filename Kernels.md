@@ -3,17 +3,33 @@
 
 ## Kernels available in DynaML
 
-### Radial Basis Function Kernel
+### Radial Basis Function Kernel / Squared Exponential Kernel
 
 [[http://mathurl.com/hdkqhwo.png]]
 
 The RBF kernel is the most popular kernel function applied in machine learning, it represents an inner product space which is spanned by the _Hermite_ polynomials and as such is suitable to model smooth functions. The RBF kernel is also called a _universal_ kernel for the reason that any smooth function can be represented with a high degree of accuracy assuming we can find a suitable value of the bandwidth.
+
+```scala
+val rbf = new RBFKernel(4.0)
+```
+
+A genralization of the RBF Kernel is the Squared Exponential Kernel
+
+[[http://mathurl.com/juj3jl6.png]]
+
+```scala
+val rbf = new SEKernel(4.0, 2.0)
+```
 
 ### Laplacian Kernel
 
 [[http://mathurl.com/hujyodd.png]]
 
 The Laplacian kernel is the covariance function of the well known [Ornstein Ulhenbeck process](https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process), samples drawn from this process are continuous and only once differentiable.
+
+```scala
+val lap = new LaplacianKernel(4.0)
+```
 
 ### T-Student Kernel
 
@@ -23,9 +39,17 @@ The Laplacian kernel is the covariance function of the well known [Ornstein Ulhe
 
 [[http://mathurl.com/jlf6s7l.png]]
 
+```
+val rat = new RationalQuadraticKernel(3.5)
+```
+
 ### Cauchy Kernel
 
 [[http://mathurl.com/zc3a5do.png]]
+
+```scala
+val cau = new CauchyKernel(2.5)
+```
 
 ### Wavelet Kernel
 
