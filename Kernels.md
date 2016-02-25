@@ -55,6 +55,38 @@ val k2 = new RationalQuadraticKernel(2.0)
 val k = k1 + k2
 ```
 
+## Implementing Custom Kernels.
+
+You can implement your own custom kernels by extending the `LocalSVMKernel[DenseVector[Double]]` interface, for example:
+
+```scala
+import breeze.linalg.{DenseMatrix, norm, DenseVector}
+
+//You can have any number of constructor parameters
+class MyNewKernel(th: Double = 1.0)
+  extends SVMKernel[DenseMatrix[Double]]
+  with LocalSVMKernel[DenseVector[Double]]
+  with Serializable {
+  
+  //One must specify the names of each hyper-parameter
+  override val hyper_parameters = List("theta")
+
+  //The state variable stores the 
+  //current value of all kernel hyper-parameters
+  state = Map("theta" -> th)
+
+  // The implementation of the actual kernel function
+  override def evaluate(x: DenseVector[Double],
+                        y: DenseVector[Double]): Double = ...
+
+  // Return the gradient of the kernel for each hyper-parameter
+  // for a particular pair of points x,y
+  override def gradient(x: DenseVector[Double],
+                        y: DenseVector[Double]): Map[String, Double] = ...
+}
+
+``` 
+
 ## Useful Links
 
 ### DynaML API
