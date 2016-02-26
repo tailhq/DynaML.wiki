@@ -4,7 +4,7 @@
   * [[REPL Examples]]    
 * [[Model Evaluation]]   
 * [[Data Pipes]]   
-* Models   
+* [[Models]]   
   * [[Dual LSSVM]]
   * [[Neural Networks]]    
   * [[Committee Networks]]    
