@@ -32,7 +32,7 @@ git clone https://github.com/[your user name here]/DynaML.git
   
 * If all goes well, you should get the following prompt.
   
-```
+```scala
     ___       ___       ___       ___       ___       ___   
    /\  \     /\__\     /\__\     /\  \     /\__\     /\__\  
   /::\  \   |::L__L   /:| _|_   /::\  \   /::L_L_   /:/  /  
