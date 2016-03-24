@@ -51,6 +51,128 @@ The choice of covariance function ![](http://mathurl.com/hoygp4u.png) is the mos
 
 For more information on the different kernels available in DynaML refer to the wiki entry on [kernels](Kernels).
 
+### Extending the DynaML GP implementation
+
+In case you want to customize the implementation of _Gaussian Process_ models in DynaML, you can do so by extending the GP abstract skeleton ```GaussianProcessModel``` and using your own data structures for the type parameters `I` and `T`.
+
+```scala
+/**
+  * Single-Output Gaussian Process Regression Model
+  * Performs gp/spline smoothing/regression with
+  * vector inputs and a singular scalar output.
+  *
+  * T The data structure holding the training data.
+  *
+  * I The index set over which the Gaussian Process
+  *   is defined.
+  *   e.g  1) I = Double when implementing GP time series
+  *        2) I = DenseVector when implementing GP regression
+  *
+  */
+class MyGPRegressionModel(
+  cov: CovarianceFunction[I, Double, DenseMatrix[Double]],
+  n: CovarianceFunction[I, Double, DenseMatrix[Double]] = new DiracKernel(1.0),
+  data: T, num: Int) extends
+  GaussianProcessModel[T, I, Double, Double, DenseMatrix[Double],
+  (DenseVector[Double], DenseMatrix[Double])]
+with GloballyOptimizable {
+
+  private val logger = Logger.getLogger(this.getClass)
+
+  /**
+   * The GP is taken to be zero mean, or centered.
+   * This is ensured by standardization of the data
+   * before being used for further processing.
+   *
+   * */
+  override val mean: (I) => Double = _ => 0.0
+
+  override val covariance = cov
+
+  override val noiseModel = n
+
+  override protected val g: T = data
+
+  val npoints = num
+
+  /**
+    * Convert from the underlying data structure to
+    * Seq[(I, Y)] where I is the index set of the GP
+    * and Y is the value/label type.
+    **/
+  override def dataAsSeq(data: T): Seq[(I, Double)] = ...
+
+  /**
+    * Set the model "state" which
+    * contains values of its hyper-parameters
+    * with respect to the covariance and noise
+    * kernels.
+    * */
+  def setState(s: Map[String, Double]): this.type ={
+    covariance.setHyperParameters(s)
+    noiseModel.setHyperParameters(s)
+    current_state = cov.state ++ noiseModel.state
+    this
+  }
+
+  override protected var hyper_parameters: List[String] =
+    covariance.hyper_parameters ++ noiseModel.hyper_parameters
+
+  override protected var current_state: Map[String, Double] =
+    covariance.state ++ noiseModel.state
+
+  /**
+    * Calculates the energy of the configuration,
+    * in most global optimization algorithms
+    * we aim to find an approximate value of
+    * the hyper-parameters such that this function
+    * is minimized.
+    *
+    * @param h The value of the hyper-parameters in the configuration space
+    * @param options Optional parameters about configuration
+    * @return Configuration Energy E(h)
+    *
+    * In this particular case E(h) = -log p(Y|X,h)
+    * also known as log likelihood.
+    **/
+  override def energy(h: Map[String, Double], 
+                      options: Map[String, String]): Double = ...
+
+  /**
+    * Calculates the gradient energy of the configuration and
+    * subtracts this from the current value of h to yield a new
+    * hyper-parameter configuration.
+    *
+    * Over ride this function if you aim to implement a gradient based
+    * hyper-parameter optimization routine like ML-II
+    *
+    * @param h The value of the hyper-parameters in the configuration space
+    * @return Gradient of the objective function (marginal likelihood) as a Map
+    **/
+  override def gradEnergy(h: Map[String, Double]): Map[String, Double] = ...
+
+  /**
+   * Calculates posterior predictive distribution for
+   * a particular set of test data points.
+   *
+   * @param test A Sequence or Sequence like data structure
+   *             storing the values of the input patters.
+   **/
+  override def predictiveDistribution[U <: Seq[I]](test: U):
+  (DenseVector[Double], DenseMatrix[Double]) = ...
+
+  /**
+    * Draw three predictions from the posterior predictive distribution
+    * 1) Mean or MAP estimate Y
+    * 2) Y- : The lower error bar estimate (mean - sigma*stdDeviation)
+    * 3) Y+ : The upper error bar. (mean + sigma*stdDeviation)
+    **/
+  override def predictionWithErrorBars[U <: Seq[I]](testData: U, sigma: Int):
+  Seq[(I, Double, Double, Double)] = ...
+
+}
+
+```
 ## Useful Links
 
 ### DynaML API Links
