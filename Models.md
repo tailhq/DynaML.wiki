@@ -78,7 +78,8 @@ trait ParameterizedLearner[G, K, T, Q <: Tensor[K, Double], R, S]
   }
 
   def setBatchFraction(f: Double): this.type = {
-    assert(f >= 0.0 && f <= 1.0, "Mini-Batch Fraction should be between 0.0 and 1.0")
+    assert(f >= 0.0 && f <= 1.0, 
+           "Mini-Batch Fraction should be between 0.0 and 1.0")
     this.optimizer.setMiniBatchFraction(f)
     this
   }
