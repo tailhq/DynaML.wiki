@@ -5,66 +5,78 @@
 ## Feed forward neural nets
 Neural networks are powerful function approximation algorithms. For a detailed introduction on Neural Networks and their many intricacies consider refering to Simon Haykin's [book](http://www.amazon.com/Neural-Networks-A-Comprehensive-Foundation/dp/B000O8QMAU). DynaML currently supports feed forward neural nets and neural committee models.
 
-## Constructing a Feed Forward Neural Net
+## Implementing a Neural Net
 
-To create a feedforward network we need three entities.
-
-* The training data (type parameter `D`)
-* A data pipe which transforms the original data into a data structure that understood by the `FeedForwardNetwork`
-* The network architecture (i.e. the network as a graph object)
-
-
-A standard feedforward network can be created by first initializing the network architecture/graph.
+Neural nets are parametric models hence in DynaML they are implemented as child traits to `ParameterizedLearner`. To create your own neural network, you have to extend the base trait `NeuralNetwork`, the parameters of the neural net implementation must extend the `NeuralGraph` trait
 
 ```scala
-val gr = FFNeuralGraph(num_inputs = 3, num_outputs = 1, 
-hidden_layers = 1, List("logsig", "linear"), List(5))
+
+import breeze.linalg.{DenseVector, DenseMatrix}
+import io.github.mandar2812.dynaml.models.ParameterizedLearner
+
+/**
+  *
+  * Top level trait defining
+  * properties of a neural network.
+  *
+  * @tparam G The type of the data structure containing the
+  *           training data set.
+  *
+  * @tparam P The underlying base graph from which the [[NeuralGraph]]
+  *           object is constructed.
+  *
+  * @tparam T A subclass of the [[NeuralGraph]] object with [[P]] as the
+  *           base graph
+  *
+  * @tparam Pattern The type of an individual data pattern
+  * */
+trait NeuralNetwork[G, P, T <: NeuralGraph[P], Pattern] extends
+ParameterizedLearner[G, Int, T,
+  DenseVector[Double], DenseVector[Double],
+  Stream[Pattern]] {
+
+  val inputDimensions: Int
+
+  val outputDimensions: Int
+
+  val hiddenLayers: Int
+
+  val activations: List[(Double) => Double]
+
+  val neuronCounts: List[Int]
+
+  /**
+    * Convert the data structure from type [[G]]
+    * to a [[Stream]] of [[Pattern]] objects
+    *
+    * */
+  def dataAsStream(d: G): Stream[Pattern]
+}
 ```
-
-This creates a neural network graph with one hidden layer, 3 input nodes, 1 output node and assigns sigmoid activation in the hidden layer. It also creates 5 neurons in the hidden layer.
-
-Next we create a data transform pipe which converts instances of the data input-output patterns to `(DenseVector[Double], DenseVector[Double])`, this is required in many data processing applications where the data structure storing the training data is not a [breeze](https://github.com/scalanlp/breeze) vector.
-
-Lets say we have data in the form `trainingdata: Stream[(DenseVector[Double], Double)]`, i.e. we have input features as breeze vectors and scalar output values which help the network learn an unknown function. We can write the transform as.
 
 ```scala
-val transform = DataPipe((d: Stream[(DenseVector[Double], Double)]) =>
-d.map(el => (el._1, DenseVector(el._2))))
+/**
+  * A Neural Graph is an encapsulation
+  * of a base graph of type [[B]] with
+  * a set of predifined behaviors.
+  *
+  * @tparam B The type of the encapsulated
+  *           base graph object
+  */
+trait NeuralGraph[B] {
+  protected val g: B
+  val num_inputs: Int
+  val num_outputs: Int
+  val forwardPass: (DenseVector[Double]) => DenseVector[Double]
+}
 ```
-
-We are now in a position to initialize a feed forward neural network model.
-
-```scala
-val model = new FeedForwardNetwork[Stream[(DenseVector[Double], Double)]](trainingdata, gr, transform)
-```
-
-Here the variable `trainingdata` represents the training input output pairs, which must conform to the type argument given in square brackets (i.e. `Stream[(DenseVector[Double], Double)]`).
-
-Training the model using back propagation can be done as follows, you can set custom values for the backpropagation parameters like the learning rate, momentum factor, mini batch fraction, regularization and number of learning iterations.
-
-```scala
-model.setLearningRate(0.09)
-   .setMaxIterations(100)
-   .setBatchFraction(0.85)
-   .setMomentum(0.45)
-   .setRegParam(0.0001)
-   .learn()
-```
-
-The trained model can now be used for prediction, by using either the `predict()` method or the `feedForward()` value member both of which are members of `FeedForwardNetwork` (refer to the [api](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.FeedForwardNetwork) docs for more details).
-
-```scala
-val pattern = DenseVector(2.0, 3.5, 2.5)
-val prediction = model.predict(pattern)
-```
-
 
 
 ## Useful Links
 
 ### DynaML API docs
 * [Feedforward Networks](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.FeedForwardNetwork)
-* [Neural Networks base class](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.NeuralNetwork)
+* [Neural Networks base trait](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.neuralnets.NeuralNetwork)
 
 ### DynaML Examples
 #### Neural Networks Delve ([api doc](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestNNDelve$))
