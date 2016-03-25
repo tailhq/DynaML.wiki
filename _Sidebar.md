@@ -8,6 +8,7 @@
   * [[Dual LSSVM]]
   * [[Neural Networks]]    
   * [[Committee Networks]]    
-  * [[Gaussian Processes]]    
+  * [[Gaussian Processes]]
+* [[Optimization-&-Model-Selection]]    
 * [[Kernels]]    
 
