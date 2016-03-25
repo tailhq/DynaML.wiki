@@ -36,6 +36,10 @@ class MyNewKernel(th: Double = 1.0)
 
 ## Useful Links
 
+### User Guide
+
+* [Kernels Help Page](http://mandar2812.github.io/DynaML/kernels/)
+
 ### DynaML API
 * [Kernels](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.kernels.package)
 
