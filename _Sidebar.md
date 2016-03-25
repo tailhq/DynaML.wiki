@@ -6,7 +6,6 @@
 * [[Models]]   
   * [[Dual LSSVM]]
   * [[Neural Networks]]    
-  * [[Committee Networks]]    
   * [[Gaussian Processes]]
 * [[Optimization-&-Model-Selection]]    
 * [[Kernels]]    
