@@ -1,6 +1,6 @@
 Optimization routines form the core of any machine learning framework, in DynaML they can be seen in two distinct roles, model solvers and model selection routines. All optimization routines in DynaML extend two top level traits.
 
-- ```Optimizer[K, P, Q, R, S]```:
+- ```Optimizer[K, P, Q, R, S]```: This base trait defines the skeleton of subroutines which learn parameters/coefficients of models. 
 
 ```scala
 
@@ -24,7 +24,7 @@ trait Optimizer[K, P, Q, R, S] extends Serializable {
 }
 ```
 
-- ```GlobalOptimizer[T <: GloballyOptimizable]```:
+- ```GlobalOptimizer[T <: GloballyOptimizable]```: This trait defines the abstract form of optimizers which search in the space of hyper-parameters i.e. solve the model selection problem.
 
 ```scala
 
