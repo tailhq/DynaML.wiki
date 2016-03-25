@@ -1,7 +1,6 @@
 * [[Home]]   
 * Getting Started    
-  * [[Installation]]   
-  * [[REPL Examples]]    
+  * [[Installation]]    
 * [[Model Evaluation]]   
 * [[Data Pipes]]   
 * [[Models]]   
