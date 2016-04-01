@@ -15,6 +15,8 @@ DynaML was born out of the need to have a performant, extensible and easy to use
 
 DynaML is a fledgling open source project that is in a phase of rapid expansion. Currently it supports.
 
+* Regularized Ordinary Least Squares
+* Logistic and Probit Models for binary classification
 * Regression with kernel based Dual LS-SVM
 * Regression with Gaussian Processes
 * Feed forward Neural Networks
@@ -40,5 +42,4 @@ Going ahead we aim to introduce (but not limit to)
 * Sampling based Bayesian models
 * Large scale committee models ([Apache Spark](http://spark.apache.org/) RDD based implementations)
 * GPU support
-
 
