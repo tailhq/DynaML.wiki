@@ -161,15 +161,8 @@ with GloballyOptimizable {
   override def predictiveDistribution[U <: Seq[I]](test: U):
   (DenseVector[Double], DenseMatrix[Double]) = ...
 
-  /**
-    * Draw three predictions from the posterior predictive distribution
-    * 1) Mean or MAP estimate Y
-    * 2) Y- : The lower error bar estimate (mean - sigma*stdDeviation)
-    * 3) Y+ : The upper error bar. (mean + sigma*stdDeviation)
-    **/
-  override def predictionWithErrorBars[U <: Seq[I]](testData: U, sigma: Int):
-  Seq[(I, Double, Double, Double)] = ...
-
+ //Use the predictive distribution to generate a point prediction
+ override def predict(point: I): Double = ...
 }
 
 ```
