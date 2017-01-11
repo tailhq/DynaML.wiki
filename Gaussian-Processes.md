@@ -169,18 +169,29 @@ with GloballyOptimizable {
 ## Useful Links
 
 ### DynaML API Links
-* [GP Regression](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.gp.GPRegression)
-* [GP Non Linear Autoregressive (GP-NAR)](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.gp.GPNarModel)
-* [GP Non Linear Autoregressive with eXogenous inputs (GP-NARX)](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.gp.GPNarXModel)
+* GP Regression
+  - [v1.4.1](https://mandar2812.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPRegression)
 
-### DynaML Examples
-#### GP Delve ([api docs](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestGPDelve$))
+  - [v1.4](https://mandar2812.github.io/DynaML/api_docs/v1.4/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPRegression)
+
+* GP Non Linear Autoregressive (GP-NAR)
+  - [v1.4.1](https://mandar2812.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarModel)
+
+  - [v1.4](https://mandar2812.github.io/DynaML/api_docs/v1.4/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarModel)
+
+* GP Non Linear Autoregressive with eXogenous inputs (GP-NARX)
+  - [v1.4.1](https://mandar2812.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarXModel)
+
+  - [v1.4](https://mandar2812.github.io/DynaML/api_docs/v1.4/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarXModel)
+
+### DynaML Examples ([docs](https://mandar2812.github.io/DynaML/api_docs/v1.4.1/dynaml-examples/index.html#package))
+#### GP Delve 
 
 ```scala
 TestGPDelve("RBF", 2.0, 1.0, 500, 1000)
 ```
 
-#### GP Boston Housing ([api docs](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.examples.TestGPHousing$))
+#### GP Boston Housing 
 
 ```scala
 TestGPHousing(kernel = new SEKernel(2.99, 3.0), 
