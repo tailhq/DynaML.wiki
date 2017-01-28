@@ -170,21 +170,21 @@ with GloballyOptimizable {
 
 ### DynaML API Links
 * GP Regression
-  - [v1.4.1](https://mandar2812.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPRegression)
+  - [v1.4.1](https://transcendent-ai-labs.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPRegression)
 
-  - [v1.4](https://mandar2812.github.io/DynaML/api_docs/v1.4/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPRegression)
+  - [v1.4](https://transcendent-ai-labs.github.io/DynaML/api_docs/v1.4/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPRegression)
 
 * GP Non Linear Autoregressive (GP-NAR)
-  - [v1.4.1](https://mandar2812.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarModel)
+  - [v1.4.1](https://transcendent-ai-labs.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarModel)
 
-  - [v1.4](https://mandar2812.github.io/DynaML/api_docs/v1.4/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarModel)
+  - [v1.4](https://transcendent-ai-labs.github.io/DynaML/api_docs/v1.4/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarModel)
 
 * GP Non Linear Autoregressive with eXogenous inputs (GP-NARX)
-  - [v1.4.1](https://mandar2812.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarXModel)
+  - [v1.4.1](https://transcendent-ai-labs.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarXModel)
 
-  - [v1.4](https://mandar2812.github.io/DynaML/api_docs/v1.4/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarXModel)
+  - [v1.4](https://transcendent-ai-labs.github.io/DynaML/api_docs/v1.4/dynaml-core/index.html#io.github.mandar2812.dynaml.models.gp.GPNarXModel)
 
-### DynaML Examples ([docs](https://mandar2812.github.io/DynaML/api_docs/v1.4.1/dynaml-examples/index.html#package))
+### DynaML Examples ([docs](https://transcendent-ai-labs.github.io/DynaML/api_docs/v1.4.1/dynaml-examples/index.html#package))
 #### GP Delve 
 
 ```scala
