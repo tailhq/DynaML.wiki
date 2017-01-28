@@ -38,7 +38,7 @@ class MyNewKernel(th: Double = 1.0)
 
 ### User Guide
 
-* [Kernels Help Page](http://mandar2812.github.io/DynaML/core_kernels.html)
+* [Kernels Help Page](http://transcendent-ai-labs.github.io/DynaML/core_kernels.html)
 
 ### DynaML API
 * [Kernels v1.4.1](http://transcendent-ai-labs.github.io/DynaML/api_docs/v1.4.1/dynaml-core/index.html#io.github.mandar2812.dynaml.kernels.package)
