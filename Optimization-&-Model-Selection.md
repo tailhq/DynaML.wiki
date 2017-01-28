@@ -99,5 +99,5 @@ trait GloballyOptimizable {
 
 ### User Guide
 
-* [Convex Optimization](http://mandar2812.github.io/DynaML/core_opt_convex.html)
-* [Global Optimization](http://mandar2812.github.io/DynaML/core_opt_global.html)
+* [Convex Optimization](http://transcendent-ai-labs.github.io/DynaML/core_opt_convex.html)
+* [Global Optimization](http://transcendent-ai-labs.github.io/DynaML/core_opt_global.html)
