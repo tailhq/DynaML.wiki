@@ -202,6 +202,4 @@ globalOpt = "ML", trainFraction = 0.45)
 
 ### See Also
 
-* [[Gaussian Processes]]
-
 * [[Dual LSSVM]]
