@@ -47,4 +47,4 @@ The kernel function plays a big role in the suitability of this model to a parti
 ## Useful Links
 
 ### DynaML API
-* [Dual LSSVM](http://mandar2812.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.svm.DLSSVM)
+* [Dual LSSVM](https://transcendent-ai-labs.github.io/DynaML/target/site/scaladocs/index.html#io.github.mandar2812.dynaml.models.svm.DLSSVM)
